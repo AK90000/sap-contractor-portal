@@ -14,10 +14,57 @@
   --radius:10px;--shadow:0 1px 4px rgba(26,58,92,0.1);
 }
 body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* NAV */
 .nav{background:var(--brand);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;}
 .nav-logo{color:#fff;font-size:15px;font-weight:700;letter-spacing:0.04em;display:flex;align-items:center;gap:8px;}
 .nav-logo span{background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;letter-spacing:0.06em;}
-.nav-right{color:rgba(255,255,255,0.65);font-size:13px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-link{color:rgba(255,255,255,0.75);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:4px 2px;transition:color 0.15s;}
+.nav-link:hover{color:#fff;}
+.nav-divider{color:rgba(255,255,255,0.25);font-size:13px;}
+.nav-btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:600;font-family:'Sora',sans-serif;cursor:pointer;transition:all 0.15s;letter-spacing:0.02em;}
+.nav-btn:hover{background:#d4521f;}
+
+/* MODAL OVERLAY */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,25,45,0.55);backdrop-filter:blur(3px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:14px;width:100%;max-width:420px;margin:1rem;box-shadow:0 8px 40px rgba(10,25,45,0.2);transform:translateY(12px);transition:transform 0.2s;overflow:hidden;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{background:var(--brand);padding:1.5rem 1.75rem 1.25rem;position:relative;}
+.modal-header h2{color:#fff;font-size:18px;font-weight:700;}
+.modal-header p{color:rgba(255,255,255,0.65);font-size:13px;margin-top:3px;}
+.modal-close{position:absolute;top:14px;right:16px;background:rgba(255,255,255,0.12);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.modal-close:hover{background:rgba(255,255,255,0.22);}
+.modal-body{padding:1.5rem 1.75rem;}
+.modal-tabs{display:flex;gap:0;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:1.25rem;}
+.modal-tab{flex:1;padding:7px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'Sora',sans-serif;transition:all 0.15s;text-align:center;}
+.modal-tab.active{background:var(--surface);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.modal-form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.modal-form-group label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;}
+.modal-form-group input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:7px;font-size:14px;font-family:'Sora',sans-serif;color:var(--text);background:var(--surface);outline:none;transition:border-color 0.15s,box-shadow 0.15s;}
+.modal-form-group input:focus{border-color:var(--brand-mid);box-shadow:0 0 0 3px rgba(45,95,153,0.12);}
+.modal-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal-submit{width:100%;padding:11px;background:var(--brand);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;font-family:'Sora',sans-serif;cursor:pointer;transition:all 0.15s;margin-top:4px;}
+.modal-submit:hover{background:var(--brand-mid);}
+.modal-footer-text{text-align:center;font-size:12px;color:var(--muted);margin-top:12px;}
+.modal-footer-text a{color:var(--brand-mid);cursor:pointer;font-weight:600;text-decoration:none;}
+.modal-footer-text a:hover{text-decoration:underline;}
+.modal-forgot{text-align:right;margin-top:-8px;margin-bottom:12px;}
+.modal-forgot a{font-size:12px;color:var(--brand-mid);cursor:pointer;text-decoration:none;font-weight:500;}
+.modal-forgot a:hover{text-decoration:underline;}
+.modal-divider{display:flex;align-items:center;gap:10px;margin:14px 0;}
+.modal-divider span{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500;}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-btns{display:flex;gap:8px;}
+.social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--text);font-family:'Sora',sans-serif;transition:all 0.15s;}
+.social-btn:hover{border-color:var(--brand-mid);background:var(--brand-light);}
+.password-wrap{position:relative;}
+.password-wrap input{padding-right:40px;}
+.pwd-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:15px;padding:0;line-height:1;}
+.pwd-toggle:hover{color:var(--brand);}
+
+/* HERO */
 .hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-mid) 100%);padding:3rem 2rem 2rem;text-align:center;}
 .hero h1{color:#fff;font-size:clamp(22px,4vw,34px);font-weight:700;line-height:1.25;margin-bottom:10px;}
 .hero p{color:rgba(255,255,255,0.72);font-size:15px;max-width:520px;margin:0 auto;}
@@ -90,14 +137,122 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .ref-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 20px;margin:1.5rem auto;width:fit-content;font-family:'DM Mono',monospace;font-size:14px;color:var(--brand);font-weight:500;}
 .section-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin:1.25rem 0 8px;}
 .helper{font-size:12px;color:var(--muted);margin-top:3px;}
-@media(max-width:520px){.form-grid{grid-template-columns:1fr;}.avail-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr;}.avail-grid{grid-template-columns:1fr 1fr;}.nav-link{display:none;}.nav-divider{display:none;}}
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <div class="nav">
   <div class="nav-logo">&#9632; SAPMatch <span>PRO</span></div>
-  <div class="nav-right">Contractor Portal</div>
+  <div class="nav-right">
+    <a class="nav-link" onclick="openModal('register')">Register</a>
+    <span class="nav-divider">|</span>
+    <button class="nav-btn" onclick="openModal('login')">Login</button>
+  </div>
+</div>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Welcome back</h2>
+      <p id="modalSubtitle">Sign in to your SAPMatch Pro account</p>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" id="tabRegister" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="social-btns">
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </button>
+        </div>
+        <div class="modal-divider"><span>or sign in with email</span></div>
+        <div class="modal-form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="modal-form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"/>
+            <button class="pwd-toggle" onclick="togglePwd('loginPassword', this)" type="button">👁</button>
+          </div>
+        </div>
+        <div class="modal-forgot"><a onclick="showForgot()">Forgot password?</a></div>
+        <button class="modal-submit" onclick="handleLogin()">Sign In</button>
+        <div class="modal-footer-text">Don't have an account? <a onclick="switchTab('register')">Register free</a></div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none;">
+        <div class="social-btns">
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </button>
+        </div>
+        <div class="modal-divider"><span>or register with email</span></div>
+        <div class="modal-form-row">
+          <div class="modal-form-group">
+            <label>First Name</label>
+            <input type="text" id="regFirst" placeholder="Sarah" autocomplete="given-name"/>
+          </div>
+          <div class="modal-form-group">
+            <label>Last Name</label>
+            <input type="text" id="regLast" placeholder="Mitchell" autocomplete="family-name"/>
+          </div>
+        </div>
+        <div class="modal-form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+        <div class="modal-form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" placeholder="Min. 8 characters" autocomplete="new-password"/>
+            <button class="pwd-toggle" onclick="togglePwd('regPassword', this)" type="button">👁</button>
+          </div>
+        </div>
+        <div class="modal-form-group">
+          <label>Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="regConfirm" placeholder="Repeat password" autocomplete="new-password"/>
+            <button class="pwd-toggle" onclick="togglePwd('regConfirm', this)" type="button">👁</button>
+          </div>
+        </div>
+        <button class="modal-submit" onclick="handleRegister()">Create Account</button>
+        <div class="modal-footer-text">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="forgotForm" style="display:none;">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5;">Enter your email and we'll send you a link to reset your password.</div>
+        <div class="modal-form-group">
+          <label>Email Address</label>
+          <input type="email" id="forgotEmail" placeholder="you@example.com"/>
+        </div>
+        <button class="modal-submit" onclick="handleForgot()">Send Reset Link</button>
+        <div class="modal-footer-text"><a onclick="switchTab('login')">← Back to login</a></div>
+      </div>
+
+    </div>
+  </div>
 </div>
 
 <div class="hero">
@@ -123,6 +278,62 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 <div class="main" id="mainContent"></div>
 
 <script>
+// ── Modal logic ──────────────────────────────────────────────
+function openModal(tab){
+  document.getElementById('modalOverlay').classList.add('open');
+  switchTab(tab||'login');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function switchTab(tab){
+  const isLogin=tab==='login';
+  document.getElementById('loginForm').style.display=isLogin?'block':'none';
+  document.getElementById('registerForm').style.display=(!isLogin&&tab!=='forgot')?'block':'none';
+  document.getElementById('forgotForm').style.display=tab==='forgot'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('active',isLogin);
+  document.getElementById('tabRegister').classList.toggle('active',tab==='register');
+  document.getElementById('modalTitle').textContent=isLogin?'Welcome back':tab==='forgot'?'Reset Password':'Create Account';
+  document.getElementById('modalSubtitle').textContent=isLogin?'Sign in to your SAPMatch Pro account':tab==='forgot'?'We\'ll email you a reset link':'Join 4,000+ SAP professionals';
+}
+function showForgot(){switchTab('forgot');}
+function togglePwd(id,btn){
+  const inp=document.getElementById(id);
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.textContent=show?'🙈':'👁';
+}
+function handleLogin(){
+  const e=document.getElementById('loginEmail').value;
+  const p=document.getElementById('loginPassword').value;
+  if(!e||!p){alert('Please enter your email and password.');return;}
+  alert('Login functionality coming soon!\n\nEmail: '+e);
+  closeModal();
+}
+function handleRegister(){
+  const f=document.getElementById('regFirst').value;
+  const l=document.getElementById('regLast').value;
+  const e=document.getElementById('regEmail').value;
+  const p=document.getElementById('regPassword').value;
+  const c=document.getElementById('regConfirm').value;
+  if(!f||!l||!e||!p){alert('Please fill in all fields.');return;}
+  if(p!==c){alert('Passwords do not match.');return;}
+  if(p.length<8){alert('Password must be at least 8 characters.');return;}
+  alert('Account created!\n\nWelcome, '+f+'! (Backend integration coming soon)');
+  closeModal();
+}
+function handleForgot(){
+  const e=document.getElementById('forgotEmail').value;
+  if(!e){alert('Please enter your email address.');return;}
+  alert('Reset link sent to: '+e+'\n\n(Backend integration coming soon)');
+  closeModal();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// ── Portal logic ─────────────────────────────────────────────
 let state={step:0,firstName:'',lastName:'',email:'',phone:'',location:'',linkedin:'',summary:'',modules:[],roles:[],industries:[],certs:[],sapVersion:'',fioriExp:0,abapLevel:'',rateType:'hourly',rateMin:0,rateMax:0,currency:'USD',availability:'',noticePeriod:'',travel:'',remoteOk:'',resumeFile:null,resumeName:'',resumeSize:'',yearsExp:5};
 const allModules=['FI','CO','MM','SD','PP','WM/EWM','HR/HCM','PS','PM','QM','SRM','CRM','BW/BI','ABAP','Basis','BTP','Fiori/UI5','S/4HANA','FICO','TM'];
 const allRoles=['Functional Consultant','Technical Consultant','Solution Architect','Project Manager','Business Analyst','ABAP Developer','Basis Admin','Change Manager','Test Manager','Trainer'];
